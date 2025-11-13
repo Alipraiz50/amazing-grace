@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modernized base styles and utility components */
+@layer base {
+  :root {
+    --bg-0: 248 249 250; /* light */
+    --bg-1: 230 244 241; /* accent subtle */
+    --fg: 222 226 230; /* fallback */
+    --brand-1: 122 197 157; /* green */
+    --brand-2: 20 124 255; /* blue */
+    --muted: 210 22 64;
+    --radius: 0.75rem;
+  }
+
+  html, body, #__next {
+    height: 100%;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-900 antialiased leading-relaxed;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Accessible focus ring */
+  :focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(34,197,94,0.12);
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: var(--radius);
+    @apply shadow-md;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium transition transform hover:-translate-y-0.5 shadow-sm;
+  }
+
+  .btn-primary {
+    background-image: linear-gradient(90deg, #16a34a, #059669);
+    color: white;
+  }
+
+  .site-hero {
+    @apply relative overflow-hidden rounded-2xl; 
+  }
+
+  .fade-enter {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  .fade-enter-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 700ms ease, transform 700ms ease;
+  }
+  .fade-exit {
+    opacity: 1;
+  }
+  .fade-exit-active {
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 2px 18px rgba(16,24,40,0.08);
+  }
+}
